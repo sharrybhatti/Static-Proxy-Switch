@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Static Proxy Switch - Settings</title>
+<style>
+  body { font: 14px system-ui, sans-serif; max-width: 520px; margin: 32px auto; color: #222; }
+  h1 { font-size: 20px; }
+  label { display: block; margin: 14px 0 4px; font-weight: 600; }
+  input, select, textarea { width: 100%; box-sizing: border-box; padding: 7px; font: inherit; border: 1px solid #bbb; border-radius: 6px; }
+  textarea { height: 70px; }
+  .row { display: flex; gap: 12px; }
+  .row > div { flex: 1; }
+  .check { display: flex; align-items: center; gap: 8px; font-weight: normal; }
+  .check input { width: auto; }
+  button { margin-top: 18px; padding: 9px 18px; font: inherit; border: 0; border-radius: 6px; background: #1f4e79; color: #fff; cursor: pointer; }
+  #msg { margin-left: 12px; color: #1a7f37; }
+  .note { color: #666; font-size: 12px; margin-top: 4px; }
+  #socksWarn { color: #b35900; display: none; }
+</style>
+</head>
+<body>
+  <h1>Proxy settings</h1>
+  <p class="note">Enter the details from your proxy provider's dashboard. They are stored only in this Chrome profile (chrome.storage.local) and are not synced.</p>
+
+  <label for="scheme">Proxy type</label>
+  <select id="scheme">
+    <option value="http">HTTP (most residential proxies)</option>
+    <option value="https">HTTPS</option>
+    <option value="socks5">SOCKS5 (no username/password support in Chrome)</option>
+  </select>
+  <div id="socksWarn" class="note">Chrome can't send a username/password to SOCKS5 proxies. Use the provider's HTTP port, or whitelist your IP in their dashboard instead.</div>
+
+  <div class="row">
+    <div><label for="host">Host / IP</label><input id="host" placeholder="e.g. 123.45.67.89 or gate.provider.com"></div>
+    <div style="flex:0 0 120px"><label for="port">Port</label><input id="port" type="number" placeholder="8080"></div>
+  </div>
+
+  <div class="row">
+    <div><label for="username">Username</label><input id="username" autocomplete="off"></div>
+    <div><label for="password">Password</label><input id="password" type="password" autocomplete="new-password"></div>
+  </div>
+
+  <label for="bypass">Don't use the proxy for (one per line)</label>
+  <textarea id="bypass"></textarea>
+
+  <label class="check"><input type="checkbox" id="blockWebRTC"> Block WebRTC IP leaks (recommended)</label>
+  <label class="check"><input type="checkbox" id="enabled"> Proxy ON</label>
+
+  <button id="save">Save</button><span id="msg"></span>
+  <p class="note">Changed the username or password? Restart Chrome afterwards: Chrome remembers the old proxy login until it restarts.</p>
+  <script src="options.js"></script>
+</body>
+</html>

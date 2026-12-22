@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Static Proxy Switch",
+  "version": "1.0.0",
+  "description": "Route the browser through your own static residential proxy (with username/password) and check which location sites see.",
+  "permissions": ["proxy", "storage", "webRequest", "webRequestAuthProvider", "privacy"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Static Proxy Switch", "default_popup": "popup.html" },
+  "options_page": "options.html"
+}
